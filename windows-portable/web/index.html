@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>视频首尾帧提取工具</title><link rel="icon" href="/assets/app.ico">
+  <link rel="stylesheet" href="/assets/app.css"><script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><img src="/assets/app.png" width="40" height="40" alt=""><div><h1>视频首尾帧提取工具</h1><p>让每段视频，有一个好开头与好结尾。</p></div></div><span class="local"><i></i> 本地处理</span></header>
+  <main>
+    <section class="workspace">
+      <div class="section-top"><div><span class="eyebrow">FRAME EXTRACTOR</span><h2>留下关键的那一帧</h2></div><span class="step">01 / 选择视频</span></div>
+      <button id="dropzone" class="dropzone" disabled>
+        <span class="film" aria-hidden="true"><span class="film-first">1</span><span class="film-last">2</span></span>
+        <strong>拖入视频或文件夹</strong><span>支持多选文件、递归添加文件夹中的视频</span>
+        <span class="choose-label">＋ 选择视频</span><small>MP4 · MOV · MKV · AVI · WEBM 等常用格式</small>
+      </button>
+      <div id="list-toolbar" class="list-toolbar" hidden><span>可将视频或文件夹拖到窗口任意位置</span><div><button id="add-videos" class="secondary">＋ 添加视频</button><button id="add-folder" class="secondary">＋ 添加文件夹</button></div></div>
+      <button id="initial-folder" class="initial-folder">或选择整个文件夹 →</button>
+      <div class="queue-heading"><h3>视频列表 <span id="count">0</span></h3><button id="clear" class="text-button" disabled>清空列表</button></div>
+      <div id="empty" class="empty"><span class="empty-line"></span><p>还没有添加视频</p><small>选择视频后，在右侧设置提取模式。</small></div>
+      <div id="jobs" class="jobs"></div>
+    </section>
+    <aside>
+      <div class="settings"><span class="step">02 / 提取设置</span><h2>你想留下哪一帧？</h2>
+        <fieldset id="modes"><legend class="sr-only">提取模式</legend>
+          <label class="mode"><input type="radio" name="mode" value="first"><span class="mode-symbol first-symbol">1</span><span><b>仅提取首帧</b><small>保留视频开始的画面</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="last" checked><span class="mode-symbol last-symbol">2</span><span><b>仅提取尾帧</b><small>保留视频结束的画面</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="both"><span class="mode-symbol both-symbol">1·2</span><span><b>同时提取首尾帧</b><small>一次保存开始与结束</small></span></label>
+        </fieldset>
+        <div class="output-info"><h3>保存到视频所在文件夹</h3><p>PNG 图片 · 保持原始分辨率</p><div class="filename"><span id="example1">视频名称2.png</span><span id="example2" hidden>视频名称2.png</span></div><small>同名图片会被覆盖。</small></div>
+        <button id="start" class="primary" disabled>开始提取 <span aria-hidden="true">→</span></button>
+        <button id="cancel" class="cancel" hidden>停止提取</button>
+        <p class="selection-note" id="selection-note">添加视频即可开始</p>
+      </div>
+      <div class="tip"><span class="tip-mark">i</span><p>视频和图片始终留在你的电脑中。提取过程无需联网。</p></div>
+    </aside>
+  </main>
+  <footer><span id="status" role="status" aria-live="polite">正在连接本地程序…</span><span id="release">by catxuan</span></footer>
+  <div id="drag-overlay" class="drag-overlay" aria-hidden="true"><strong>松开以添加视频或文件夹</strong><span>自动查找子文件夹中的视频 · 图片输出到源文件旁边</span></div>
+  <div id="toast" role="alert" hidden></div>
+</body>
+</html>
